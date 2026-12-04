@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No Heat in NYC: 2025–26 Heat-Season Complaints Dashboard</title>
+<script>{{plotly_js}}</script>
+<style>
+  :root { --ink:#191919; --ink2:#666666; --line:#e7e7e7; --blue:#257de0; --page:#f6f7f9; --card:#ffffff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--page); color:var(--ink); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height:1.45; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 28px 24px 40px; }
+  header h1 { font-size: 28px; margin: 0 0 6px; letter-spacing:-0.01em; }
+  header .lede { font-size: 16px; color: var(--ink); max-width: 980px; margin: 0 0 10px; }
+  header .who { font-size: 13px; color: var(--ink2); margin:0; }
+  .filter { display:flex; align-items:center; gap:12px; margin: 18px 0 14px; padding: 10px 14px; background: var(--card);
+            border:1px solid var(--line); border-radius: 10px; font-size: 14px; flex-wrap: wrap; }
+  .filter select { font: inherit; padding: 5px 10px; border-radius: 6px; border: 1px solid #c2c2c2; background:#fff; }
+  .filter .hint { color: var(--ink2); font-size: 13px; }
+  .kpis { display:grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 18px; }
+  .kpi { background: var(--card); border:1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .kpi .v { font-size: 28px; font-weight: 650; }
+  .kpi .l { font-size: 13px; color: var(--ink2); }
+  .kpi.hl { border-top: 3px solid var(--blue); }
+  h2 { font-size: 19px; margin: 26px 0 4px; }
+  h2 .step { display:inline-block; min-width: 26px; height: 26px; line-height:26px; text-align:center; border-radius: 13px; background: var(--ink); color:#fff; font-size: 13px; margin-right: 8px; }
+  .sect-lede { color: var(--ink2); margin: 0 0 10px; font-size: 14px; max-width: 1000px; }
+  .grid2 { display:grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .card { background: var(--card); border:1px solid var(--line); border-radius: 10px; padding: 8px 10px 6px; overflow:hidden; }
+  .note { font-size: 12.5px; color: var(--ink2); margin: 4px 6px 6px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { text-align:left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  th { color: var(--ink2); font-weight: 600; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .recs { display:grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .rec { background: var(--card); border:1px solid var(--line); border-left: 4px solid var(--blue); border-radius: 10px; padding: 12px 14px; font-size: 14px; }
+  .rec b { display:block; font-size: 15px; margin-bottom: 4px; }
+  footer { margin-top: 26px; font-size: 12.5px; color: var(--ink2); border-top: 1px solid var(--line); padding-top: 12px; }
+  @media (max-width: 900px) { .grid2, .recs { grid-template-columns: 1fr; } .kpis { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>NYC's no-heat complaints follow the cold and cluster in a few buildings</h1>
+  <p class="lede">In the 2025–26 heat season New Yorkers filed {{N}} "HEAT/HOT WATER" complaints with 311, the most in five years.
+  Volume rises sharply on cold nights, 1% of buildings generated {{top1}} of all complaints, and only about 4 in 100 complaints ended in a violation.
+  <b>Decision supported:</b> how HPD should staff and target heat enforcement for the rest of the 2026–27 season.</p>
+  <p class="who">For: HPD heat-season enforcement managers and the City Council Committee on Housing &amp; Buildings ·
+  Source: NYC Open Data, 311 Service Requests (erm2-nwe9), complaint type HEAT/HOT WATER, created Oct 1, 2025 – May 31, 2026 · Temperature: Open-Meteo, Central Park</p>
+</header>
+
+<div class="filter">
+  <label for="boro"><b>Borough</b></label>
+  <select id="boro">{{options}}</select>
+  <span class="hint">Filters the headline numbers, the daily trend (2), the outcomes (4) and days-to-close (4). Hover any chart for exact values; drag on the trend to zoom, double-click to reset. Chart titles state the citywide pattern.</span>
+</div>
+
+<div class="kpis">
+  <div class="kpi"><div class="v" id="k_n"></div><div class="l">complaints · <span id="k_share"></span></div></div>
+  <div class="kpi"><div class="v" id="k_peak"></div><div class="l">on the peak day, <span id="k_peakday"></span></div></div>
+  <div class="kpi hl"><div class="v" id="k_vio"></div><div class="l">ended with a violation issued</div></div>
+  <div class="kpi"><div class="v" id="k_dup"></div><div class="l">were duplicates or heat was restored before inspection</div></div>
+  <div class="kpi"><div class="v" id="k_fast"></div><div class="l">of closed complaints closed within 2 days</div></div>
+</div>
+
+<h2><span class="step">1</span>Context: a record season</h2>
+<p class="sect-lede">Complaint volume in the October–May heat season has grown each year since 2022–23; 2025–26 was the largest jump.</p>
+<div class="card">{{f1}}</div>
+
+<h2><span class="step">2</span>When: cold nights drive the workload</h2>
+<p class="sect-lede">Complaint volume is predictable from the weather forecast. The January–February cold snap produced three weeks of demand at two to four times a normal winter day.</p>
+<div class="card">{{f2}}</div>
+<div class="grid2" style="margin-top:14px">
+  <div class="card">{{f3}}<p class="note">Temperature is the Central Park daily minimum, a citywide proxy. The relationship is a correlation across days and does not by itself prove the cause of any single complaint.</p></div>
+  <div class="card" style="padding:14px 16px">
+    <h3 style="margin:2px 0 8px;font-size:16px">What this means for staffing</h3>
+    <p style="font-size:14px;margin:0 0 8px">Daily volume moves with the overnight low (r ≈ −0.79). On days with a low of 10°F or colder the city averaged about 4,400 complaints, against roughly 1,600 on a typical 20–32°F day and about 250 on days above 55°F.</p>
+    <p style="font-size:14px;margin:0">Because the overnight low is forecast days ahead, inspection and call-back capacity can be scheduled to it, rather than reacting after a backlog builds.</p>
+    <table style="margin-top:12px"><thead><tr><th>Daily low (Central Park)</th><th class="n">Days</th><th class="n">Avg complaints / day</th><th class="n">vs season median day</th></tr></thead>
+    <tbody>{{band_rows}}</tbody></table>
+    <p class="note" style="margin:6px 0 0">Season median: 1,216 complaints a day. A straight-line fit gives about 575 more complaints for every 10°F colder, but the effect accelerates below 20°F.</p>
+  </div>
+</div>
+
+<h2><span class="step">3</span>Where: a few districts, and very few buildings</h2>
+<p class="sect-lede">Complaints are concentrated geographically, and much more strongly by building: of {{nb}} buildings with at least one complaint, {{k1}} buildings (1%) produced {{top1}} of the total.</p>
+<div class="grid2">
+  <div class="card">{{f5}}<p class="note">Raw counts, not adjusted for the number of rental units in each district; large-building districts naturally generate more calls.</p></div>
+  <div class="card">{{f4}}</div>
+</div>
+<div class="card" style="margin-top:14px;padding:12px 14px">
+  <h3 style="margin:2px 0 4px;font-size:16px">The 10 buildings with the most heat complaints, 2025–26</h3>
+  <p class="note" style="margin:0 0 8px">"Days" is the number of distinct days with at least one complaint, out of 243 days in the season. "Violation outcomes" counts requests whose resolution says violations were issued (an outage is often recorded on one request only).</p>
+  <table><thead><tr><th>#</th><th>Address</th><th>Borough</th><th class="n">Complaints</th><th class="n">Days with a complaint</th><th class="n">Violation outcomes</th></tr></thead>
+  <tbody>{{top_rows}}</tbody></table>
+</div>
+
+<h2><span class="step">4</span>What happened: most complaints never reach a violation</h2>
+<p class="sect-lede">HPD closes complaints quickly, but most closures are duplicates of an outage already open, heat confirmed restored, or no access to the apartment. Recorded violations are a small share.</p>
+<div class="grid2">
+  <div class="card">{{f6}}<p class="note">Outcome categories are derived by matching HPD's standard resolution messages (9 templates). "Result not stated" means HPD reported an inspection attempt without giving the result in 311.</p></div>
+  <div class="card">{{f7}}</div>
+</div>
+
+<h2><span class="step">5</span>What HPD and the Council can do this season</h2>
+<div class="recs">
+  <div class="rec"><b>Staff to the forecast</b>Use the overnight-low forecast as the trigger for surge staffing of inspectors and call-backs: plan for about 2× the season's median day (1,216 complaints) when the low is 10–20°F, and 3–4× when it is 10°F or colder.</div>
+  <div class="rec"><b>Go building-first on chronic addresses</b>Move the roughly 380 buildings that produce a quarter of complaints to proactive, building-level enforcement (pre-season boiler checks, early inspections, owner escalation) instead of answering each call separately.</div>
+  <div class="rec"><b>Cut "no access" and "result not stated"</b>About 1 in 5 requests ends with no access or no stated result. Scheduled visit windows and reporting the inspection result back to 311 would make outcomes measurable.</div>
+</div>
+
+<footer>
+  <b>Data &amp; method.</b> NYC Open Data, "311 Service Requests from 2010 to Present" (dataset erm2-nwe9), filtered to complaint_type = HEAT/HOT WATER and created_date 2025-10-01 to 2026-05-31 ({{N}} requests; retrieved 29 Nov 2026). Aggregated with SoQL on the open-data API and analysed in Python (pandas, Plotly).
+  Season comparison uses the same filter for Oct–May of 2021–22 to 2025–26. Daily minimum temperature: Open-Meteo Historical Weather API (ERA5), Central Park (40.78 N, 73.97 W).
+  Each 311 request is one tenant report; several reports can describe the same building outage. Outcomes reflect what HPD wrote in the 311 resolution text, not the full HPD violation database. Rows without a building ID (0.35%) are excluded from the building views only.
+  DS620 Data Visualization project.
+</footer>
+</div>
+<script>
+const KPI = {{kpi_json}}; const SEL = {{sel_json}};
+function applySel(s) {
+  const i = SEL.indexOf(s), k = KPI[s];
+  for (const id of ['n','share','vio','dup','fast','peak','peakday']) document.getElementById('k_'+id).textContent = k[id];
+  const vis = SEL.map((_, j) => j === i);
+  Plotly.restyle('f2', {visible: vis}, SEL.map((_, j) => j));
+  Plotly.restyle('f6', {visible: vis}); Plotly.restyle('f7', {visible: vis});
+}
+document.getElementById('boro').addEventListener('change', e => applySel(e.target.value));
+window.addEventListener('load', () => applySel('CITYWIDE'));
+</script>
+</body>
+</html>
