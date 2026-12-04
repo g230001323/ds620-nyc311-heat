@@ -1,0 +1,15 @@
+field,type,use in this project
+unique_key,text (ID),Unique 311 request ID; used to confirm there are no duplicate rows
+created_date,floating timestamp,"When the request was made; defines the season window, day, hour, weekday"
+closed_date,floating timestamp,When the agency closed it; used for days-to-close
+complaint_type,text (category),Filter: 'HEAT/HOT WATER' (agency HPD)
+descriptor,text (category),ENTIRE BUILDING vs APARTMENT ONLY
+descriptor_2,text (category),NO HEAT / NO HOT WATER / BOTH
+status,text (category),Open / Closed
+borough,text (category),5 boroughs (+1 Unspecified)
+community_board,text (category),59 community districts
+bbl,text (ID),Borough-Block-Lot building identifier; unit of building concentration
+"incident_address, latitude, longitude",text / number,Building location for the top-building list
+open_data_channel_type,text (category),ONLINE / PHONE / MOBILE
+resolution_description,text,HPD's templated outcome message; mapped to 9 outcome categories (derived field)
+"tmin_f, tmean_f (Open-Meteo)",number (°F),Daily minimum / mean air temperature at Central Park

@@ -1,0 +1,12 @@
+{
+ "closed_null": 11149,
+ "lat_null": 17,
+ "bbl_null": 1196,
+ "zip_null": 17,
+ "neg_close_before_create": 0,
+ "distinct_unique_key": 341824,
+ "community_board_unspecified": 16,
+ "created_exact_midnight": 1,
+ "total_records": 341824,
+ "distinct_bbl": 38255
+}

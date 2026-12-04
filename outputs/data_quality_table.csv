@@ -1,0 +1,10 @@
+check,count,% of records
+Records in slice,341824,100.0
+Duplicate unique_key,0,0.0
+Missing closed_date (still open),11149,3.26
+closed_date before created_date,0,0.0
+Missing BBL (building ID),1196,0.35
+Missing latitude/longitude,17,0.0
+Missing ZIP,17,0.0
+Borough = Unspecified,1,0.0
+Community board unspecified or invalid,21,0.01

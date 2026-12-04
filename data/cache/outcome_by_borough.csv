@@ -1,0 +1,47 @@
+outcome,borough,n
+Corrected before inspection,BRONX,46167
+Corrected before inspection,BROOKLYN,24478
+Corrected before inspection,MANHATTAN,26901
+Corrected before inspection,QUEENS,13235
+Corrected before inspection,STATEN ISLAND,779
+Duplicate of open building complaint,BRONX,31088
+Duplicate of open building complaint,BROOKLYN,33149
+Duplicate of open building complaint,MANHATTAN,26114
+Duplicate of open building complaint,QUEENS,14593
+Duplicate of open building complaint,STATEN ISLAND,879
+Heat not legally required (>55F),BRONX,1419
+Heat not legally required (>55F),BROOKLYN,2302
+Heat not legally required (>55F),MANHATTAN,1621
+Heat not legally required (>55F),QUEENS,596
+Heat not legally required (>55F),STATEN ISLAND,100
+Inspected - no violation,BRONX,6107
+Inspected - no violation,BROOKLYN,7771
+Inspected - no violation,MANHATTAN,5295
+Inspected - no violation,QUEENS,2743
+Inspected - no violation,STATEN ISLAND,420
+Inspected - result not stated,BRONX,11258
+Inspected - result not stated,BROOKLYN,7594
+Inspected - result not stated,MANHATTAN,7785
+Inspected - result not stated,QUEENS,4103
+Inspected - result not stated,STATEN ISLAND,262
+No access,BRONX,10938
+No access,BROOKLYN,13068
+No access,MANHATTAN,8409
+No access,QUEENS,7062
+No access,STATEN ISLAND,703
+No access,Unspecified,1
+Other / administrative,BRONX,57
+Other / administrative,BROOKLYN,86
+Other / administrative,MANHATTAN,57
+Other / administrative,QUEENS,56
+Other / administrative,STATEN ISLAND,2
+Still open,BRONX,6168
+Still open,BROOKLYN,1442
+Still open,MANHATTAN,2919
+Still open,QUEENS,911
+Still open,STATEN ISLAND,28
+Violation issued,BRONX,4279
+Violation issued,BROOKLYN,4144
+Violation issued,MANHATTAN,2887
+Violation issued,QUEENS,1599
+Violation issued,STATEN ISLAND,249
